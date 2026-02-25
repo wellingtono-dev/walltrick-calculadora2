@@ -1,0 +1,68 @@
+const crimesData = [
+  {nome:"1.1 - Homicídio", meses:45},
+  {nome:"1.2 - Tentativa de Homicídio", meses:30},
+  {nome:"6.3 - Posse de Drogas (1 a 6)", meses:15},
+  {nome:"6.4 - Tráfico de drogas", meses:25},
+
+  // Roubo
+  {nome:"3.6 - Roubo (simples)", meses:20},
+  {nome:"3.6 - Roubo (agravado)", meses:25},
+
+  // Armas e munições
+  {nome:"5.5 - Porte de arma leve", meses:20},
+  {nome:"5.6 - Posse de munição", meses:15},
+  {nome:"5.4 - Porte de arma pesada", meses:20},
+];
+
+// limites
+const PENA_MIN = 5;
+const PENA_MAX = 100;
+const MULTA_MIN = 3000;
+const MULTA_MAX = 40000;
+
+// render crimes
+const crimesDiv = document.getElementById("crimes");
+crimesData.forEach((c,i)=>{
+  const div = document.createElement("div");
+  div.className = "crime-item";
+  div.innerHTML = `
+    <input type="checkbox" id="crime${i}">
+    <label for="crime${i}">${c.nome} - ${c.meses} meses</label>
+  `;
+  crimesDiv.appendChild(div);
+});
+
+function calcular(){
+  let penaTotal = 0;
+  let detalhes = [];
+
+  crimesData.forEach((c,i)=>{
+    if(document.getElementById(`crime${i}`).checked){
+      penaTotal += c.meses;
+      detalhes.push(`${c.nome} → ${c.meses} meses`);
+    }
+  });
+
+  // aplicar limites
+  let penaFinal = penaTotal;
+  if(penaFinal < PENA_MIN) penaFinal = PENA_MIN;
+  if(penaFinal > PENA_MAX) penaFinal = PENA_MAX;
+
+  // multa proporcional
+  const proporcao = penaFinal / PENA_MAX;
+  const multaFinal = Math.round(MULTA_MIN + (proporcao * (MULTA_MAX - MULTA_MIN)));
+
+  // mostrar resultado
+  document.getElementById("penaFinal").innerText = penaFinal;
+  document.getElementById("multaFinal").innerText = multaFinal.toLocaleString("pt-BR");
+
+  const ul = document.getElementById("detalhes");
+  ul.innerHTML = "";
+  detalhes.forEach(d=>{
+    const li = document.createElement("li");
+    li.innerText = d;
+    ul.appendChild(li);
+  });
+
+  document.getElementById("resultado").style.display = "block";
+}

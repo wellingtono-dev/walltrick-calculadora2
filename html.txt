@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Calculadora da WallTrick RP</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <img src="assets/logo-walltrick.png" class="logo">
+  <h1>Calculadora da WallTrick RP</h1>
+  <p>Sistema automático de penas e multas</p>
+</header>
+
+<main>
+  <section class="card">
+    <h2>Selecione os crimes</h2>
+    <div class="crimes" id="crimes"></div>
+
+    <button onclick="calcular()">Calcular</button>
+  </section>
+
+  <section class="card resultado" id="resultado">
+    <h2>Resultado</h2>
+    <p><strong>Pena:</strong> <span id="penaFinal">0</span> meses</p>
+    <p><strong>Multa:</strong> R$ <span id="multaFinal">0</span></p>
+
+    <h3>Detalhamento:</h3>
+    <ul id="detalhes"></ul>
+  </section>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
